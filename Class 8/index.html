@@ -3,17 +3,52 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Plugin Command Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 2rem;
+            max-width: 720px;
+        }
+
+        .command-row {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        input {
+            flex: 1;
+            padding: 0.5rem;
+            font-size: 1rem;
+        }
+
+        button {
+            padding: 0.5rem 1rem;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        #command-result {
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+    </style>
 </head>
 <body>
+    <h1>Slash Command Plugin Support</h1>
+    <p>Run <code>/plugin-add figma</code> to enable the Figma plugin.</p>
+
+    <div class="command-row">
+        <input id="command-input" type="text" value="/plugin-add figma" aria-label="Command input">
+        <button id="run-command" type="button">Run</button>
+    </div>
+
+    <p id="command-result" aria-live="polite"></p>
+
+    <h2>Enabled Plugins</h2>
+    <ul id="enabled-plugins"></ul>
+
     <script src="./script.js" defer></script>
 </body>
 </html>
-
-let painting = ["Priming","Base layer", "Layering", "Coating"];
-console.log(painting[0]); //Outputs: Priming 
-
-let tips =["Great article!", "This helped a lot.", "I disagree."];
-for (let i=0; i < comments.length; i++) {
-    console.log(comments[i]);
-}
